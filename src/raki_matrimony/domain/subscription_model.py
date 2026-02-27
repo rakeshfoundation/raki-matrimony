@@ -1,0 +1,1 @@
+"""Subscription tire model"""
