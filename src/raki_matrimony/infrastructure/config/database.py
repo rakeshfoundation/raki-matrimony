@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class MongodbSettings(BaseSettings):
     """
-    Values will be read by .env file
+    Values for MongoDB will be read by .env file
     """
 
     model_config = SettingsConfigDict(

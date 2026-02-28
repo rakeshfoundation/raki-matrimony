@@ -16,7 +16,7 @@ class UserStatus(str, Enum):
     SUSPENDED = "suspended"
     DELETED = "deleted"
 
-class Identity(BaseModel):
+class IdentityModel(BaseModel):
     """
     Users additional details
     """
@@ -24,12 +24,12 @@ class Identity(BaseModel):
     user_name: str
     user_first_name: str
     user_last_name: str
-    user_full_name: str
+    # user_full_name: str
     user_email: EmailStr
     user_type: UserType = UserType.REGULAR
-    created_at: datetime = datetime.datetime.now(datetime.UTC)
-    updated_at: datetime = datetime.datetime.now(datetime.UTC)
-    last_login_time: datetime
+    created_at: datetime = Field(default_factory=datetime.now)
+    updated_at: datetime = Field(default_factory=datetime.now)
+    last_login_time: datetime = Field(default_factory=datetime.now)
 
     status: UserStatus = UserStatus.ACTIVE
 
